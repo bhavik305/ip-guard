@@ -2,6 +2,7 @@ import ipaddress
 import socket
 import requests
 import re
+import sys
 
 TOR_EXIT_LIST_URL = "https://check.torproject.org/exit-addresses"
 
@@ -110,3 +111,16 @@ def assess_ip(ip: str) -> IPAssessment:
         result.risk_label = "HIGH"
 
     return result
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        ip_to_check = sys.argv[1]
+    else:
+        ip_to_check = input("Enter an IP address to assess: ").strip()
+
+    result = assess_ip(ip_to_check)
+
+    print("\nAssessment Result:")
+    for k, v in result.to_dict().items():
+        print(f"{k}: {v}")
+
